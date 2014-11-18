@@ -1,8 +1,8 @@
 10/30/2014
 
-The shadow may have to disengage from its body. 
+**The shadow may have to disengage from its body. 
 An unfortunate development. Please read below.
-
+**
 Matthias Trute <mtrute-S0/GAf8tV78@public.gmane.org> writes:
 
 >> (2) Please explain why you changed the license in trunk@1687 from GPLv2

@@ -1,6 +1,6 @@
 Welcome to the amforth-shadow wiki!
 
-Have no mistake, AmForth master site is http://amforth.sourceforge.net/
+AmForth master site is NO LONGER http://amforth.sourceforge.net/
 
 Thanks, Enoch.
 
