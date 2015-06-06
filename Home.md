@@ -1,8 +1,6 @@
-Welcome to the AmForth-Shadow wiki!
-===================================
+# Welcome to the AmForth-Shadow wiki!
 
 AmForth master site is NO LONGER http://amforth.sourceforge.net/
-----------------------------------------------------------------
 
 10/30/2014 Bad News:
 
@@ -11,43 +9,45 @@ AmForth master site is NO LONGER http://amforth.sourceforge.net/
 
 Thanks, Enoch.
 
-Moving on
----------
+# Moving on
 
 AmForth-Shadow development continues and we are interested in peer
-review. However, on the amforth-devel mailing list we seem to have become
-"persona non grata" :angry: So, in the alternative let's try this wiki to
-draw attention to our work.
+review. However, on Sourceforge amforth-devel mailing list we seem to have
+become a "persona non grata", with our anouncements being rejected by the
+moderator though we adhere to professional conduct :angry:
 
-* 05/30/2015 censored submission:
-  
-  All:
-	
-	The Forth 200x Committee already recognizes the importance of
-    locals. Wouldn't it be nice to have something similar in AmForth? Sure,
-    but that's hard work.
+So, in the alternative let's try through this wiki to draw attention to our
+latest work. See more in
+https://github.com/wexi/amforth-shadow/blob/master/amforth-shadow.org
 
-	AmForth-Shadow now offers a simple alternative which, is expected,
-	would cover the majority of cases. The code is free to copy (under a
-	FreeBSD like license):
-	[link](https://github.com/wexi/amforth-shadow/blob/master/core/words/greek.asm)
+## Lazy man locals implementation (aka three Greek locals)
 
-	Enjoy, Regards, Enoch.
+Examine core/words/greek.asm – a limited yet _fast_ locals
+implementation. Learn by example:
 
-	**A lazy man locals implementation (aka three Greek locals)**
 
-	words/greek.asm uses the AVR VM otherwise unused registers ah:al
-	(r7:r6) “α”, bh:bl (r9:r8) “β” and ch:cl (r11:r10) “γ” to create three
-	Forth Greek alphabet named fast locals.  Here is an example where “(3)”
-	is responsible for initializing the locals from the stack. Use “(2)” or
-	“(1)” if your word is using two locals (“α” “β”) or just one (“α”).
+````
+: div (2) α β / ;
+: div (2) \1 \2 / ; \ alternative names for typing convenience
+4 2 div . 2  ok
+````
 
-~~~~
-	: test1 (3)  α . β . γ .  ;
-	: test2 (3)  α . β . γ . α 1+ β 1+ γ 1+ test1 α . β . γ .  ;
-	> 1 2 3 test2 
-	1 2 3 2 3 4 1 2 3  ok
-~~~~
-	: sort  ( α=addr β=length γ=order -- ) (3) your-favorite-sort-algorithm ;
+Using the shell (tools/amforth-shell.py) the traditional syntax:
+````
+: div { numerator denominator -- quotient } numerator denominator / ;
+````
+would be converted to the above form. However, note that outside this "div"
+definition you cannot use these names of convenience!
 
-	Note: AmForth-Shadow supports UTF-8 dictionary names.
+**Locals are tasks and soft-interrupts safe!**
+
+Note:
+
+1. There can be up to 3 locals, their initial value is zero. The locals –
+   *α*, *α β* or *α β γ* – are loaded from stack via the words *(1)*, *(2)*
+   or *(3)*, respectively. This should be the defined word first
+   action. Upon return to the _calling word_ the values of the calling word
+   locals are restored. Local values can be used by _called words_ if not
+   reloaded.
+
+2. "to" is not implemented.
