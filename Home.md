@@ -14,11 +14,20 @@ Thanks, Enoch.
 AmForth-Shadow development continues and we are interested in peer
 review. However, on Sourceforge amforth-devel mailing list we seem to have
 become a "persona non grata", with our anouncements being rejected by the
-moderator though we adhere to professional conduct :angry:
+moderator though we adhere to professional conduct! :angry:
 
 So, in the alternative let's try through this wiki to draw attention to our
 latest work. See more in
 https://github.com/wexi/amforth-shadow/blob/master/amforth-shadow.org
+
+## Keeping your text output "mite-safe"
+
+````
+\ This module (★) protects .{ enclosed text .} output from breaking up
+\ by like output from other soft ISRs. Install on start-up by: {mite}
+\ (★) Name hint: { e { mit } } and keep your texts mite-proof :)
+
+````
 
 ## Lazy man locals implementation (aka three Greek locals)
 
