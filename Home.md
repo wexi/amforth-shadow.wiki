@@ -20,16 +20,16 @@ So, in the alternative let's try through this wiki to draw attention to our
 latest work. See more in
 https://github.com/wexi/amforth-shadow/blob/master/amforth-shadow.org
 
-## Flash programming, faster and safer (experimental)
+## Flash programming, faster and safer
 
-lib/flash.frt
+### lib/flash.frt
 
-````
-\ Page optimized flash programming for faster compilation and extended
-\ erase/write cycles durability. See also: fetch-i*, store-i* & store-e*
-\ On start-up call "flash". "flush" after compilation is done by "eesy"
+Page optimized flash programming for faster compilation and extended
+erase/write cycles durability.
 
-````
+### lib/t-create.frt
+
+Fast numeric tables compiler.
 
 ## Keeping your text output "mite-safe"
 
