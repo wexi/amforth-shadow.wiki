@@ -11,10 +11,10 @@ Thanks, Enoch.
 
 # Moving on
 
-AmForth-Shadow development continues and we are interested in peer
-review. However, on Sourceforge amforth-devel mailing list we seem to have
-become a "persona non grata", with our anouncements being rejected by the
-moderator though we adhere to professional conduct! :angry:
+AmForth-Shadow development continues and we are interested in peer review
+(and pull requests) . However, on Sourceforge amforth-devel mailing list we
+seem to have become a "persona non grata", with our anouncements being
+rejected by the moderator though we adhere to professional conduct! :angry:
 
 So, in the alternative let's try through this wiki to draw attention to our
 latest work. See more in
