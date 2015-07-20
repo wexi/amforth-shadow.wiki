@@ -1,6 +1,6 @@
-# Welcome to the AmForth-Shadow wiki!
+# Welcome to AmForth-Shadow wiki!
 
-AmForth master site is NO LONGER http://amforth.sourceforge.net/
+Our master site is NO LONGER http://amforth.sourceforge.net/
 
 10/30/2014 Bad News:
 
