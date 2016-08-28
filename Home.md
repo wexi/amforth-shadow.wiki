@@ -1,7 +1,7 @@
 <!-- -*- coding: utf-8; fill-column: 75; -*- -->
 # Welcome to the AmForth-Shadow wiki!
 
-AmForth master site is NO LONGER http://amforth.sourceforge.net/
+Our master site is NO LONGER http://amforth.sourceforge.net/
 
 10/30/2014 Bad News:
 
