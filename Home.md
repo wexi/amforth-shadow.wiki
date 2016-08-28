@@ -1,3 +1,4 @@
+<!-- -*- coding: utf-8; fill-column: 75; -*- -->
 # Welcome to the AmForth-Shadow wiki!
 
 AmForth master site is NO LONGER http://amforth.sourceforge.net/
@@ -12,13 +13,13 @@ Thanks, Enoch.
 # Moving on
 
 AmForth-Shadow development continues and we are interested in peer review
-(and pull requests) . However, on Sourceforge amforth-devel mailing list we
+(and pull requests). However, on Sourceforge amforth-devel mailing list we
 seem to have become a "persona non grata", with our anouncements being
 rejected by the moderator though we adhere to professional conduct! :angry:
 
 So, in the alternative let's try through this wiki to draw attention to our
 latest work. See more in
-https://github.com/wexi/amforth-shadow/blob/master/amforth-shadow.org
+<https://github.com/wexi/amforth-shadow/blob/master/amforth-shadow.org>
 
 ## Flash programming, faster and safer
 
@@ -71,3 +72,9 @@ Note:
    reloaded.
 
 2. "to" is not implemented.
+
+## Unresolved forward reference abort ##
+
+**ffff** is an abort call that occurs when forgetting to resolve a forward
+reference. In other words, $FFFF code always executes **ffff**. Type `\1 .` to
+display the unresolved reference location.
