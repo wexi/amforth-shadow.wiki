@@ -22,7 +22,6 @@ latest work. See more in
 <https://github.com/wexi/amforth-shadow/blob/master/amforth-shadow.org>
 
 ## Flash programming, faster and safer
-
 ### lib/flash.frt
 
 Page optimized flash programming for faster compilation and extended
@@ -73,8 +72,9 @@ Note:
 
 2. "to" is not implemented.
 
-## Unresolved forward reference abort ##
+## Forward reference resolution ##
 
-**ffff** is an abort call that occurs when forgetting to resolve a forward
-reference. In other words, $FFFF code always executes **ffff**. Type `\1 .` to
-display the unresolved reference location.
+Marking forward reference calls and values with ellipsis, e.g. `…
+my-last-word` and `… ['] my-last-word execute`, enables the shell through
+the new #forward and #resolve directives to list and complete the Flash
+code.
