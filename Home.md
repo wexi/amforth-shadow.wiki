@@ -63,18 +63,20 @@ definition you cannot use these names of convenience!
 
 Note:
 
-1. There can be up to 3 locals, their initial value is zero. The locals –
-   *α*, *α β* or *α β γ* – are loaded from stack via the words *(1)*, *(2)*
-   or *(3)*, respectively. This should be the defined word first
-   action. Upon return to the _calling word_ the values of the calling word
-   locals are restored. Local values can be used by _called words_ if not
-   reloaded.
+1. There can be up to 3 locals, their initial value is undefined. The
+   locals – *α*, *α β* or *α β γ* – are loaded from stack via the words
+   *(1)*, *(2)* or *(3)*, respectively. This should be the defined word
+   first action. Upon return to the _calling word_ the values of the
+   calling word locals are restored. Local values can be used by _called
+   words_ if not reloaded.
 
-2. "to" is not implemented.
+2. "to" is not implemented. Instead, *geek* ( x -- ) pushes x through the
+   locals, that is, x → α → β → γ.
 
 ## Forward reference resolution ##
 
-Marking forward reference calls and values with ellipsis, e.g. `…
-my-last-word` and `… ['] my-last-word execute`, enables the shell through
-the new #forward and #resolve directives to list and complete the Flash
-code.
+Marking forward reference calls with ellipsis, e.g. `… my-last-word` and `…
+['] my-last-word execute`, enables the shell through the new #forward /
+#resolve directives to list / complete the Flash code. Unresolved forward
+reference calls would cause a system restart with the location of the
+offending call available in α.
